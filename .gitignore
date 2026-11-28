@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+Task_2_Classification/models/*.joblib
+Task_3_Part_Similarity/results/*.csv
+*.log
+.DS_Store
+Thumbs.db
+*.ipynb_checkpoints
+sentence_transformers_cache/
