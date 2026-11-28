@@ -24,3 +24,4 @@ def test_encode_target_mapping():
     y = pd.Series(["n", "y", "n"])
     encoded = encode_target(y)
     assert encoded.tolist() == [0, 1, 0]
+

@@ -9,6 +9,10 @@ from Task_3_Part_Similarity.preprocessing import split_indexed_and_missing
 from Task_3_Part_Similarity.similarity_engine import SimilarityEngine
 
 _PART_ID_RE = re.compile(r"\b([A-Za-z]\d+)\b")
+_SIMILARITY_INTENT_RE = re.compile(
+    r"\b(similar|alternative|alternatives|replace|replacement|substitute|equivalent|match|compare|like)\b",
+    re.IGNORECASE,
+)
 
 
 class PartsSimilarityTool:
@@ -18,13 +22,24 @@ class PartsSimilarityTool:
         self.engine = engine
         self.missing_ids = {pid.upper() for pid in (missing_ids or set())}
 
-    def handle_query(self, user_message: str) -> str | None:
-        """Detect a part ID in ``user_message`` and return a formatted markdown table.
+    @staticmethod
+    def _has_similarity_intent(user_message: str, matched_id: str) -> bool:
+        """Return True if the user is asking for alternatives or typed a bare part ID."""
+        stripped = user_message.strip()
+        if stripped.upper() == matched_id:
+            return True
+        return bool(_SIMILARITY_INTENT_RE.search(stripped))
 
-        Returns ``None`` if no known part ID is present so the normal LLM path runs.
+    def handle_query(self, user_message: str) -> str | None:
+        """Detect a part-similarity request and return a formatted markdown table.
+
+        Only triggers when the user asks for similar/alternative parts (or enters a bare
+        part ID), so general questions mentioning a part ID still route to the LLM.
         """
         for match in _PART_ID_RE.finditer(user_message):
             candidate = match.group(1).upper()
+            if not self._has_similarity_intent(user_message, candidate):
+                continue
             if candidate in self.engine.id_to_idx:
                 results = self.engine.find_by_id(candidate)
                 return self.format_results(candidate, results)
@@ -42,13 +57,14 @@ class PartsSimilarityTool:
             f"### Top {len(results)} Similar Parts for **{original_id}**",
             f"> **Description:** {orig_desc}",
             "",
-            "| Rank | Part ID | Description | Similarity Score |",
-            "|---:|---|---|---:|",
+            "| Rank | Part ID | Description | Match Type | Similarity Score |",
+            "|---:|---|---|---|---|",
         ]
         for item in results:
             desc = str(item["description"]).replace("|", "\\|")
+            match_label = "Exact Description" if item.get("match_type") == "exact_description" else "Semantic"
             lines.append(
-                f"| {item['rank']} | {item['part_id']} | {desc} | {item['score']:.4f} |"
+                f"| {item['rank']} | {item['part_id']} | {desc} | {match_label} | {item['score']:.4f} |"
             )
         return "\n".join(lines)
 
@@ -66,3 +82,4 @@ def load_default_parts_tool() -> PartsSimilarityTool:
     )
     missing_ids = set(missing_df["ID"].astype(str).tolist())
     return PartsSimilarityTool(engine=engine, missing_ids=missing_ids)
+

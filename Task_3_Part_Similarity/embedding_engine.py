@@ -30,3 +30,4 @@ class EmbeddingEngine:
             convert_to_numpy=True,
         )
         return np.asarray(embeddings, dtype=np.float32)
+

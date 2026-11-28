@@ -24,3 +24,4 @@ Outputs:
 ```bash
 pytest Task_3_Part_Similarity/tests/
 ```
+

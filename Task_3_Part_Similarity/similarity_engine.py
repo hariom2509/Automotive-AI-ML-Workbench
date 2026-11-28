@@ -28,12 +28,18 @@ class SimilarityEngine:
         k = min(top_k, len(self.ids) - 1)
         top_indices = np.argsort(scores)[::-1][:k]
 
+        orig_desc = self.descriptions[query_idx].strip().lower()
         return [
             {
                 "rank": rank,
                 "part_id": self.ids[idx],
                 "description": self.descriptions[idx],
                 "score": round(float(scores[idx]), 4),
+                "match_type": (
+                    "exact_description"
+                    if self.descriptions[idx].strip().lower() == orig_desc
+                    else "semantic"
+                ),
             }
             for rank, idx in enumerate(top_indices, start=1)
         ]
@@ -63,6 +69,7 @@ class SimilarityEngine:
                         "alternative_id": match["part_id"],
                         "alternative_description": match["description"],
                         "similarity_score": match["score"],
+                        "match_type": match["match_type"],
                     }
                 )
 
@@ -75,7 +82,9 @@ class SimilarityEngine:
                     "alternative_id": "NO_DESCRIPTION",
                     "alternative_description": "Excluded from index: empty DESCRIPTION",
                     "similarity_score": None,
+                    "match_type": "NO_DESCRIPTION",
                 }
             )
 
         return pd.DataFrame(rows)
+

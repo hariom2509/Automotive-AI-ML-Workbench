@@ -5,7 +5,7 @@ A self-contained, local-first Python repository containing solutions, unit tests
 - **Environment:** Windows | Python 3.11.4 | NVIDIA RTX 4060 (8GB VRAM)
 - **Local LLM Inference:** Ollama (`http://localhost:11434`, `mistral:latest`)
 - **Version Control:** Local Git repository only (not published to any remote platform)
-- **Test Suite:** 34 unit tests passing via `python -m pytest -v`
+- **Test Suite:** 35 unit tests passing via `python -m pytest -v`
 
 ---
 
@@ -81,9 +81,14 @@ bmw_tasks/
 ### Task 1 — Local LLM Chatbot (`Task_1_Chatbot/`) *(Priority)*
 A privacy-preserving conversational interface running 100% locally on **Ollama** (`mistral:latest`) with a **Streamlit** frontend.
 - **Key Features:** NDJSON token streaming (`/api/chat`), live model discovery (`/api/tags`), connection health indicator, sidebar controls for model, temperature (`0.0–1.0`), and max tokens (`64–2048`), plus explicit `OllamaConnectionError` handling.
-- **Task 3 Integration:** Incoming messages are first checked by `PartsSimilarityTool.handle_query()`. If a known part ID (e.g. `A12`) is detected via regex (`\b([A-Za-z]\d+)\b`), the chatbot returns a deterministic top-5 markdown table directly without calling the LLM, eliminating hallucination of part IDs or similarity scores.
+- **Task 3 Integration:** Incoming messages are first checked by `PartsSimilarityTool.handle_query()`. It invokes the similarity engine only when the user requests similar/alternative parts (keywords such as `similar`, `alternative`, `replace`, `substitute`, `equivalent`, `compare`) or enters a bare part ID (e.g. `A12`), so general questions mentioning a part ID still route to the LLM.
 
 ```bash
+# 1. Start Ollama locally and pull the model (first time only)
+ollama pull mistral:latest
+ollama serve
+
+# 2. Install dependencies and launch the Streamlit UI
 pip install -r Task_1_Chatbot/requirements.txt
 streamlit run Task_1_Chatbot/app.py
 ```
@@ -100,7 +105,10 @@ Predicts binary target `Type` (`n` -> `0`, `y` -> `1`) from joined `table_1.csv`
   - `LogisticRegression`: ROC-AUC `0.9382` | F1 `0.9520` | PR-AUC `0.9943`
   - `HistGradientBoosting`: ROC-AUC `0.9774` | F1 `0.9929` | PR-AUC `0.9971`
   - **`RandomForest` (Selected):** ROC-AUC `1.0000` | F1 `0.9922` | PR-AUC `1.0000`
-- **Held-Out Test Set (`740` samples):** Accuracy `0.9824` | Precision `0.9814` | Recall `1.0000` | F1 `0.9906` | ROC-AUC `1.0000` | PR-AUC `1.0000`.
+- **Held-Out Test Set (`740` samples; `685` `y`, `55` `n`):**
+  - **Overall / Majority (`y`):** Accuracy `0.9824` | Precision `0.9814` | Recall `1.0000` | F1 `0.9906` | ROC-AUC `1.0000` | PR-AUC `1.0000`
+  - **Minority Class (`n`):** Precision `1.0000` | Recall `0.7636` (`42 / 55`) | F1 `0.8660` | **Macro-F1:** `0.9283`
+  - **Leakage Verification:** `ID` is excluded from features, `ColumnTransformer` is fit strictly inside CV folds and `X_train`, and duplicate `ID`s (`370` per table) are removed prior to splitting. Note that `ROC-AUC = 1.0000` reflects clean probability ranking by the Random Forest ensemble (`VOL`, `TRE`, `POUG`, `CDx`, `UKL` all contribute), while at the default `0.5` threshold `13` minority-class (`n`) samples are misclassified as `y`.
 
 ```bash
 pip install -r Task_2_Classification/requirements.txt
@@ -116,7 +124,7 @@ Finds the top-5 most similar alternative parts for each part in `Parts.csv` base
   - `81` non-empty descriptions are exact duplicates across distinct part IDs — retained in the index so identical specs match at `1.0` similarity.
   - Descriptions mix free text with compact ratings (`5x20mm`, `250VAC`, `1.6A`), so normalization preserves alphanumeric tokens and units.
 - **Methodology:** Local `sentence-transformers` (`all-MiniLM-L6-v2`, 384-dim L2-normalized embeddings) with exact cosine similarity (`np.dot`), excluding self-matches.
-- **Output:** `3,650` rows (`663` indexed parts × `5` alternatives + `335` `NO_DESCRIPTION` entries) saved to `Task_3_Part_Similarity/results/alternatives.csv`.
+- **Output:** `3,650` rows (`663` indexed parts × `5` alternatives + `335` `NO_DESCRIPTION` entries) saved to `Task_3_Part_Similarity/results/alternatives.csv`, with `match_type` tagging (`exact_description` vs `semantic`).
 
 ```bash
 pip install -r Task_3_Part_Similarity/requirements.txt
@@ -155,7 +163,7 @@ Run the complete test suite across all five tasks from the repository root:
 python -m pytest -v
 ```
 
-Latest run: **34 passed** (Task 1: 7, Task 2: 4, Task 3: 5, Task 4: 8, Task 5: 10).
+Latest run: **35 passed** (Task 1: 7, Task 2: 4, Task 3: 5, Task 4: 8, Task 5: 11).
 
 ---
 

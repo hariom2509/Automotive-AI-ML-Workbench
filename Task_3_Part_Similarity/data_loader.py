@@ -46,3 +46,4 @@ def analyze_parts(df: pd.DataFrame) -> dict[str, Any]:
         },
         "top_missing_columns": missing_by_col,
     }
+

@@ -16,10 +16,17 @@ def test_handle_query_detects_part_id_and_formats_table():
     reply = tool.handle_query("Find alternatives for a1 please")
     assert reply is not None
     assert "Top 5 Similar Parts for **A1**" in reply
-    assert "| Rank | Part ID | Description | Similarity Score |" in reply
+    assert "| Rank | Part ID | Description | Match Type | Similarity Score |" in reply
 
-    missing_reply = tool.handle_query("What about A99?")
+    # Bare part ID should also trigger lookup
+    assert tool.handle_query("A1") is not None
+
+    # General question mentioning a part ID without alternative/similarity intent -> LLM path (None)
+    assert tool.handle_query("What does A1 mean in electronics?") is None
+
+    missing_reply = tool.handle_query("What are alternatives for A99?")
     assert missing_reply is not None
     assert "empty" in missing_reply.lower()
 
     assert tool.handle_query("Hello, how are you?") is None
+

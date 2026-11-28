@@ -11,3 +11,4 @@ EDA_SUMMARY_JSON = RESULTS_DIR / "eda_summary.json"
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 TOP_K = 5
 BATCH_SIZE = 64
+

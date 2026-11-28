@@ -34,3 +34,4 @@ def split_indexed_and_missing(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
     work["clean_description"] = work["DESCRIPTION"].apply(clean_description)
     has_desc = work["clean_description"] != ""
     return work[has_desc].reset_index(drop=True), work[~has_desc].reset_index(drop=True)
+

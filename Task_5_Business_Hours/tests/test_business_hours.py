@@ -50,3 +50,11 @@ def test_invalid_format_raises_value_error():
         calculate_business_hours("2022-02-21 09:00", "2022/02/21 17:00")
     with pytest.raises(ValueError):
         calculate_business_hours("2022/02/21 09:00", "bad-timestamp")
+
+
+def test_fractional_business_hour_intervals():
+    # Mon 09:30 -> Mon 11:00 = 1.5h -> round(1.5) == 2 (banker's rounding)
+    assert calculate_business_hours("2022/02/21 09:30", "2022/02/21 11:00") == 2
+    # Mon 16:30 -> Tue 09:30 = 0.5h + 0.5h = 1.0h -> 1
+    assert calculate_business_hours("2022/02/21 16:30", "2022/02/22 09:30") == 1
+

@@ -42,9 +42,13 @@ def full_report(
     metrics = {
         "model_name": model_name,
         "accuracy": round(float(accuracy_score(y_test, y_pred)), 4),
-        "precision": round(float(precision_score(y_test, y_pred, zero_division=0)), 4),
-        "recall": round(float(recall_score(y_test, y_pred, zero_division=0)), 4),
-        "f1": round(float(f1_score(y_test, y_pred, zero_division=0)), 4),
+        "precision_majority_y": round(float(precision_score(y_test, y_pred, pos_label=1, zero_division=0)), 4),
+        "recall_majority_y": round(float(recall_score(y_test, y_pred, pos_label=1, zero_division=0)), 4),
+        "f1_majority_y": round(float(f1_score(y_test, y_pred, pos_label=1, zero_division=0)), 4),
+        "precision_minority_n": round(float(precision_score(y_test, y_pred, pos_label=0, zero_division=0)), 4),
+        "recall_minority_n": round(float(recall_score(y_test, y_pred, pos_label=0, zero_division=0)), 4),
+        "f1_minority_n": round(float(f1_score(y_test, y_pred, pos_label=0, zero_division=0)), 4),
+        "macro_f1": round(float(f1_score(y_test, y_pred, average="macro", zero_division=0)), 4),
         "roc_auc": round(float(roc_auc_score(y_test, y_prob)), 4),
         "pr_auc": round(float(average_precision_score(y_test, y_prob)), 4),
         "confusion_matrix": cm.tolist(),
@@ -81,3 +85,4 @@ def full_report(
     plt.close(fig)
 
     return metrics
+

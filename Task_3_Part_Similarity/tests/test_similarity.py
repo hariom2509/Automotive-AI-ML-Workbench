@@ -33,3 +33,4 @@ def test_no_self_match_and_exactly_5_results():
     assert all(r["part_id"] != "A1" for r in results)
     assert [r["rank"] for r in results] == [1, 2, 3, 4, 5]
     assert results[0]["part_id"] == "A2"
+

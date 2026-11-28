@@ -43,3 +43,4 @@ def encode_target(y: pd.Series) -> np.ndarray:
     if unknown:
         raise ValueError(f"Unexpected target values in 'Type': {sorted(unknown)}")
     return normalized.map(mapping).to_numpy(dtype=np.int64)
+

@@ -84,3 +84,4 @@ def train_all(
 def select_best(results: dict[str, dict[str, Any]]) -> str:
     """Select the model name with the highest mean CV ROC-AUC."""
     return max(results.keys(), key=lambda name: results[name]["cv_roc_auc"])
+

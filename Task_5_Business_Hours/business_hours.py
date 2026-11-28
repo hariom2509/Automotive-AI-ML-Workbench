@@ -48,3 +48,4 @@ def calculate_business_hours(start: str, end: str) -> int:
         current_date += timedelta(days=1)
 
     return round(total_seconds / 3600.0)
+
