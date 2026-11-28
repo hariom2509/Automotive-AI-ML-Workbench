@@ -1,0 +1,26 @@
+{
+  "total_parts": 998,
+  "total_columns": 32,
+  "non_empty_descriptions": 663,
+  "missing_descriptions": 335,
+  "missing_description_pct": 33.57,
+  "duplicate_exact_descriptions": 81,
+  "description_length_chars": {
+    "min": 43,
+    "median": 165.0,
+    "mean": 154.36,
+    "max": 205
+  },
+  "top_missing_columns": {
+    "Pre-arcing time-Min (ms)": 890,
+    "Maximum Power Dissipation": 745,
+    "Product Diameter": 726,
+    "Additional Feature": 674,
+    "Temp": 581,
+    "Rated Voltage (V)": 559,
+    "Maximum DC Voltage Rating": 550,
+    "Rated Voltage(DC) (V)": 541,
+    "Code": 443,
+    "Rated Voltage(AC) (V)": 434
+  }
+}

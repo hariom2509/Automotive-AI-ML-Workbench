@@ -1,0 +1,25 @@
+"""Tests for Task 3 chatbot integration tool."""
+
+import numpy as np
+
+from Task_3_Part_Similarity.chatbot_integration import PartsSimilarityTool
+from Task_3_Part_Similarity.similarity_engine import SimilarityEngine
+
+
+def test_handle_query_detects_part_id_and_formats_table():
+    vecs = np.eye(6, dtype=np.float32)
+    ids = [f"A{i}" for i in range(1, 7)]
+    descs = [f"Fuse {i}A" for i in range(1, 7)]
+    engine = SimilarityEngine(vecs, ids, descs)
+    tool = PartsSimilarityTool(engine, missing_ids={"A99"})
+
+    reply = tool.handle_query("Find alternatives for a1 please")
+    assert reply is not None
+    assert "Top 5 Similar Parts for **A1**" in reply
+    assert "| Rank | Part ID | Description | Similarity Score |" in reply
+
+    missing_reply = tool.handle_query("What about A99?")
+    assert missing_reply is not None
+    assert "empty" in missing_reply.lower()
+
+    assert tool.handle_query("Hello, how are you?") is None
