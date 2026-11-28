@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - **Python:** 3.11+
-- **Local LLM (Task 1):** Ollama running at `http://localhost:11434` with `mistral:latest` pulled (`ollama pull mistral:latest`).
+- **Local LLM (Task 1):** Start the Ollama desktop app (or run `ollama serve` in a separate terminal), then pull the model once with `ollama pull mistral:latest` (skip starting a server if Ollama is already running in the background).
 - **Hardware:** NVIDIA RTX 4060 8GB (GPU acceleration via Ollama / PyTorch when available).
 
 ## Running Each Task
@@ -43,3 +43,4 @@ python Task_5_Business_Hours/main.py "2022/02/18 16:00" "2022/02/21 10:00"
 ```bash
 python -m pytest -v
 ```
+

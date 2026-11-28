@@ -84,11 +84,14 @@ A privacy-preserving conversational interface running 100% locally on **Ollama**
 - **Task 3 Integration:** Incoming messages are first checked by `PartsSimilarityTool.handle_query()`. It invokes the similarity engine only when the user requests similar/alternative parts (keywords such as `similar`, `alternative`, `replace`, `substitute`, `equivalent`, `compare`) or enters a bare part ID (e.g. `A12`), so general questions mentioning a part ID still route to the LLM.
 
 ```bash
-# 1. Start Ollama locally and pull the model (first time only)
-ollama pull mistral:latest
-ollama serve
+# 1. Start Ollama (Option A: launch the Ollama desktop app;
+#    Option B: run `ollama serve` in a separate terminal)
+#    Skip if Ollama is already running in the background.
 
-# 2. Install dependencies and launch the Streamlit UI
+# 2. Pull the model (first time only, while Ollama is running)
+ollama pull mistral:latest
+
+# 3. Install dependencies and launch the Streamlit UI
 pip install -r Task_1_Chatbot/requirements.txt
 streamlit run Task_1_Chatbot/app.py
 ```
