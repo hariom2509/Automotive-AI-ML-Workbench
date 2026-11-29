@@ -3,12 +3,12 @@
 ## Repository Layout (Tasks 1–5 Mapping)
 
 ```text
-bmw_tasks/
-├── module_01_local_llm_chatbot/        # BMW Task 1: Streamlit UI + Ollama HTTP client
-├── module_02_binary_classification/    # BMW Task 2: Deduplicated merge, group-aware split/CV
-├── module_03_semantic_part_similarity/ # BMW Task 3: Parts EDA, all-MiniLM-L6-v2, chatbot tool
-├── module_04_time_difference/          # BMW Task 4: Rounded timestamp hour difference
-├── module_05_business_hours/           # BMW Task 5: Weekday 09:00-17:00 business hours
+automotive_ai_ml_workbench/
+├── module_01_local_llm_chatbot/        # Task 1: Streamlit UI + Ollama HTTP client
+├── module_02_binary_classification/    # Task 2: Deduplicated merge, group-aware split/CV
+├── module_03_semantic_part_similarity/ # Task 3: Parts EDA, all-MiniLM-L6-v2, chatbot tool
+├── module_04_time_difference/          # Task 4: Rounded timestamp hour difference
+├── module_05_business_hours/           # Task 5: Weekday 09:00-17:00 business hours
 └── docs/                               # Design rationale, findings, execution guide, summary
 ```
 

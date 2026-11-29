@@ -1,4 +1,4 @@
-# Module 05 — Business Hours Calculator (BMW Task 5)
+# Module 05 — Business Hours Calculator (Task 5)
 
 Expands Module 04 to count only working hours: **Monday–Friday, 09:00–17:00**.
 

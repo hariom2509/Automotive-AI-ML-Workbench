@@ -1,4 +1,4 @@
-# Module 02 — Binary Classification (BMW Task 2)
+# Module 02 — Binary Classification (Task 2)
 
 Predicts the binary target column `Type` (`n` = 0, `y` = 1) by inner-joining `table_1.csv` and `table_2.csv` on `ID`.
 

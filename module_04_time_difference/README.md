@@ -1,4 +1,4 @@
-# Module 04 — Timestamp Hour Difference (BMW Task 4)
+# Module 04 — Timestamp Hour Difference (Task 4)
 
 Calculates the rounded full-hour difference between two timestamps formatted as `YYYY/MM/DD HH:MM`.
 

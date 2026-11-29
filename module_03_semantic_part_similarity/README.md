@@ -1,4 +1,4 @@
-# Module 03 — Semantic Part Similarity (BMW Task 3)
+# Module 03 — Semantic Part Similarity (Task 3)
 
 Finds the top-5 most similar alternative parts for every part in `Parts.csv` based on `DESCRIPTION` using local `all-MiniLM-L6-v2` sentence embeddings, and integrates into Module 01.
 

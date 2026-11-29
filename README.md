@@ -13,7 +13,7 @@ A local-first Python workbench containing implementations, automated unit tests,
 
 The assessment evaluates end-to-end engineering across local LLM deployment, imbalanced tabular classification, semantic text similarity, and deterministic date/time utilities.
 
-| BMW Task | Module Folder | Summary |
+| Task | Module Folder | Summary |
 |---|---|---|
 | **Task 1 (Priority)** | `module_01_local_llm_chatbot/` | Local LLM chatbot using Ollama (`mistral:latest`), HTTP streaming, and Streamlit UI |
 | **Task 2** | `module_02_binary_classification/` | Binary classification of `Type` from joined `table_1.csv` & `table_2.csv` with group-aware evaluation |
@@ -108,7 +108,7 @@ flowchart LR
 
 | Decision | What I used | Why I selected it |
 |---|---|---|
-| Local LLM runtime | Ollama + `mistral:latest` | Runs locally on 8GB VRAM with an HTTP API; avoids cloud dependencies |
+| Local LLM runtime | Ollama + `mistral:latest` | Ollama provides a local HTTP inference interface; Mistral runs locally with GPU acceleration available depending on hardware and runtime configuration |
 | Chatbot UI & client | `streamlit` + `requests` | Minimal boilerplate with direct NDJSON streaming and explicit error handling |
 | Classification split & CV | `StratifiedGroupKFold` (multi-column `groupby`) | Prevents `92.6%` repeated feature-pattern overlap between train/test and CV folds |
 | Imbalance handling | `class_weight="balanced"` + minority/macro metrics | Addresses `12.3:1` class imbalance without synthetic resampling inside CV |
@@ -164,7 +164,7 @@ flowchart LR
 ## H. Project Structure
 
 ```text
-bmw_tasks/
+automotive_ai_ml_workbench/
 ├── .gitattributes
 ├── .gitignore
 ├── pytest.ini
@@ -291,15 +291,24 @@ python module_04_time_difference/main.py "2022/02/15 00:05" "2022/02/15 01:00"
 python module_05_business_hours/main.py "2022/02/18 16:00" "2022/02/21 10:00"
 ```
 
-### 4. Create Submission ZIP (Excluding Caches)
+### 4. Create Submission ZIP (Clean Packaging, Excluding `.git` and Caches)
 ```powershell
+$stage = Join-Path $env:TEMP "automotive_ai_ml_workbench"
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+New-Item -ItemType Directory -Path $stage | Out-Null
+
 $items = @(
-  "README.md", "pytest.ini", ".gitignore", ".gitattributes", ".git",
+  "README.md", "pytest.ini", ".gitignore", ".gitattributes",
   "task-description.txt", "docs",
   "module_01_local_llm_chatbot", "module_02_binary_classification",
   "module_03_semantic_part_similarity", "module_04_time_difference", "module_05_business_hours"
 )
-Compress-Archive -Path $items -DestinationPath "bmw_ai_ml_assessment.zip" -Force
+foreach ($item in $items) { Copy-Item $item -Destination $stage -Recurse -Force }
+Get-ChildItem $stage -Recurse -Directory -Include "__pycache__",".pytest_cache","venv","env" | Remove-Item -Recurse -Force
+Get-ChildItem $stage -Recurse -File -Include "*.pyc","*.pyo" | Remove-Item -Force
+
+Compress-Archive -Path $stage -DestinationPath "automotive_ai_ml_workbench.zip" -Force
+Remove-Item $stage -Recurse -Force
 ```
 
 ---
@@ -312,7 +321,7 @@ Tests use `pytest` configured in `pytest.ini` (`--import-mode=importlib`, `pytho
 python -m pytest -v
 ```
 
-- **Verified status:** **38 / 38 passed** (`19.30s`).
+- **Verified status:** **38 / 38 passed** (`10.01s`).
 - **Coverage breakdown:**
   - Module 01 (`7` tests): configuration defaults, mocked Ollama health check, model parsing, streaming deltas, completion fallback, connection errors.
   - Module 02 (`7` tests): table merge integrity, conflicting duplicate-ID rejection, delimiter-safe feature grouping, zero group overlap across train/test and CV folds, leakage-free preprocessing, target encoding.
