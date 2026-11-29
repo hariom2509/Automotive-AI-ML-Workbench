@@ -48,11 +48,11 @@ def _init_session_state() -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="BMW Local AI Chatbot", layout="wide")
+    st.set_page_config(page_title="Automotive Parts Intelligence Assistant", layout="wide")
     _init_session_state()
     render_sidebar()
 
-    st.title("BMW Local AI Chatbot")
+    st.title("Automotive Parts Intelligence Assistant")
     st.caption(
         "Powered by local Ollama inference. Ask a general question, request alternatives "
         "for a part, or enter a part ID directly (e.g. `A12`)."

@@ -1,6 +1,6 @@
-# BMW AI/ML Technical Assessment
+# Automotive AI/ML Workbench
 
-A local-first Python repository containing implementations, automated unit tests, generated artifacts, and technical documentation for the five-part BMW AI/ML coding assessment.
+A local-first Python workbench containing implementations, automated unit tests, generated artifacts, and technical documentation for a five-part AI/ML technical coding assessment.
 
 - **Assessment Timeline:** Shared **26 November** · Submission **29 November EOD** (ZIP archive with documentation)
 - **Machine & Environment:** Windows | Python 3.11.4 | NVIDIA GeForce RTX 4060 Laptop GPU (8,188 MiB VRAM)

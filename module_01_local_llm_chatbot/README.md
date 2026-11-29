@@ -1,4 +1,4 @@
-# Module 01 — Local LLM Chatbot (BMW Task 1)
+# Module 01 — Automotive Parts Intelligence Assistant (Task 1)
 
 A privacy-preserving local chatbot built with **Streamlit** and **Ollama** (`mistral:latest`).
 

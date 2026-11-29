@@ -1,4 +1,4 @@
-# BMW AI/ML Assessment — Executive Summary
+# Automotive AI/ML Workbench — Assessment Summary
 
 ## 1. Module 01 — Local LLM Chatbot (BMW Task 1)
 - **Objective:** Build a user-friendly, local LLM chatbot without relying on cloud APIs, and maintain a local-only Git workflow.
