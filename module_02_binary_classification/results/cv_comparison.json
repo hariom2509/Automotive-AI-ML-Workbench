@@ -1,0 +1,44 @@
+{
+  "stratified_group_kfold": {
+    "LogisticRegression": {
+      "cv_roc_auc": 0.9156,
+      "cv_f1": 0.92,
+      "cv_pr_auc": 0.9921,
+      "cv_f1_minority_n": 0.5002,
+      "cv_recall_minority_n": 0.828,
+      "cv_macro_f1": 0.7101
+    },
+    "RandomForest": {
+      "cv_roc_auc": 0.9167,
+      "cv_f1": 0.9366,
+      "cv_pr_auc": 0.9913,
+      "cv_f1_minority_n": 0.5425,
+      "cv_recall_minority_n": 0.819,
+      "cv_macro_f1": 0.7395
+    },
+    "HistGradientBoosting": {
+      "cv_roc_auc": 0.9107,
+      "cv_f1": 0.8985,
+      "cv_pr_auc": 0.9906,
+      "cv_f1_minority_n": 0.4392,
+      "cv_recall_minority_n": 0.8238,
+      "cv_macro_f1": 0.6689
+    }
+  },
+  "split_summary": {
+    "unique_feature_patterns_total": 490,
+    "train_rows": 2957,
+    "test_rows": 743,
+    "train_groups": 392,
+    "test_groups": 98,
+    "group_overlap_count": 0,
+    "train_class_counts": {
+      "n_0": 221,
+      "y_1": 2736
+    },
+    "test_class_counts": {
+      "n_0": 55,
+      "y_1": 688
+    }
+  }
+}

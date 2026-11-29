@@ -1,0 +1,23 @@
+{
+  "model_name": "RandomForest",
+  "accuracy": 0.9273,
+  "precision_majority_y": 0.9907,
+  "recall_majority_y": 0.9302,
+  "f1_majority_y": 0.9595,
+  "precision_minority_n": 0.5052,
+  "recall_minority_n": 0.8909,
+  "f1_minority_n": 0.6447,
+  "macro_f1": 0.8021,
+  "roc_auc": 0.9438,
+  "pr_auc": 0.9952,
+  "confusion_matrix": [
+    [
+      49,
+      6
+    ],
+    [
+      48,
+      640
+    ]
+  ]
+}
