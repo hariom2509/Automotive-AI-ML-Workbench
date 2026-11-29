@@ -1,4 +1,4 @@
-"""CLI entrypoint for Module 02 (BMW Task 2): group-aware binary classification."""
+"""CLI entrypoint for Module 02 (Task 2): group-aware binary classification."""
 
 import json
 import sys

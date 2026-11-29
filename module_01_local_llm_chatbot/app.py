@@ -1,4 +1,4 @@
-"""Streamlit UI entry point for the BMW Local AI Chatbot."""
+"""Streamlit UI entry point for the Automotive Parts Intelligence Assistant."""
 
 import logging
 import sys

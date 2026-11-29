@@ -291,24 +291,9 @@ python module_04_time_difference/main.py "2022/02/15 00:05" "2022/02/15 01:00"
 python module_05_business_hours/main.py "2022/02/18 16:00" "2022/02/21 10:00"
 ```
 
-### 4. Create Submission ZIP (Clean Packaging, Excluding `.git` and Caches)
+### 4. Create Submission ZIP (Standard Forward-Slash Paths, Excluding `.git` and Caches)
 ```powershell
-$stage = Join-Path $env:TEMP "automotive_ai_ml_workbench"
-if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-New-Item -ItemType Directory -Path $stage | Out-Null
-
-$items = @(
-  "README.md", "pytest.ini", ".gitignore", ".gitattributes",
-  "task-description.txt", "docs",
-  "module_01_local_llm_chatbot", "module_02_binary_classification",
-  "module_03_semantic_part_similarity", "module_04_time_difference", "module_05_business_hours"
-)
-foreach ($item in $items) { Copy-Item $item -Destination $stage -Recurse -Force }
-Get-ChildItem $stage -Recurse -Directory -Include "__pycache__",".pytest_cache","venv","env" | Remove-Item -Recurse -Force
-Get-ChildItem $stage -Recurse -File -Include "*.pyc","*.pyo" | Remove-Item -Force
-
-Compress-Archive -Path $stage -DestinationPath "automotive_ai_ml_workbench.zip" -Force
-Remove-Item $stage -Recurse -Force
+python -c "import zipfile; from pathlib import Path; items=['README.md','pytest.ini','.gitignore','.gitattributes','task-description.txt','docs','module_01_local_llm_chatbot','module_02_binary_classification','module_03_semantic_part_similarity','module_04_time_difference','module_05_business_hours']; excl_dirs={'__pycache__','.pytest_cache','venv','env','.git'}; excl_ext={'.pyc','.pyo'}; z=zipfile.ZipFile('automotive_ai_ml_workbench.zip','w',zipfile.ZIP_DEFLATED); [z.write(p, ('automotive_ai_ml_workbench/' + p.as_posix())) for item in items for p in ([Path(item)] if Path(item).is_file() else Path(item).rglob('*')) if p.is_file() and not any(d in p.parts for d in excl_dirs) and p.suffix not in excl_ext]; z.close()"
 ```
 
 ---
